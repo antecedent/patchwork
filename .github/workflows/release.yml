@@ -20,6 +20,8 @@ jobs:
   bundle:
     permissions:
       contents: read # To clone the repo.
+      attestations: write # To persist the attestation.
+      id-token: write # To mint the OIDC token necessary to request a Sigstore signing certificate.
 
     name: Bundle PHAR
     runs-on: ubuntu-latest
@@ -51,6 +53,12 @@ jobs:
 
       - name: Display PHAR info via Box
         run: box info -l patchwork.phar
+
+      # Provide provenance for generated binary.
+      - name: Generate artifact attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ github.workspace }}/patchwork.phar
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

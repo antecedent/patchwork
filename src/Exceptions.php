@@ -47,6 +47,11 @@ class DefinedTooEarly extends CallbackException
     }
 }
 
+class MethodNotDefined extends CallbackException
+{
+    protected $message = 'The method %s() does not exist.';
+}
+
 class InternalMethodsNotSupported extends CallbackException
 {
     protected $message = "Methods of internal classes (such as %s) are not yet redefinable in Patchwork 2.1.";

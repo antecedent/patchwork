@@ -95,6 +95,8 @@ function connect($source, callable $target, ?Handle $handle = null, $partOfWildc
             } else {
                 throw new InternalMethodsNotSupported($source);
             }
+        } elseif (Utils\classOrTraitExists($class, false)) {
+            throw new Exceptions\MethodNotDefined($source);
         } else {
             $handle = queueConnection($source, $target, $handle);
         }
